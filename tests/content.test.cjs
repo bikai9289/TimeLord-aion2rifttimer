@@ -19,6 +19,6 @@ test('public artwork manifest lists official AION 2 promotional assets that exis
  assert.ok(fs.readdirSync('public/assets').filter(file=>file.endsWith('.webp')).length>=16);
 });
 test('each page owns its modification date independently of schedule review dates and builds',()=>{
- const dates=require('../src/data/page-dates.json');assert.equal(Object.keys(dates).length,20);assert.equal(dates['privacy/'],'2026-10-31');assert.equal(dates['credits/'],'2026-11-01');assert.equal(dates['rift-timer/location/'],'2026-11-22');assert.equal(dates['maintenance/'],'2026-12-19');assert.equal(Object.hasOwn(site,'lastModified'),false);
- const changed={...dates,'world-boss-timer/':'2026-12-20'};assert.equal(changed[''],'2026-12-19');assert.equal(changed['privacy/'],dates['privacy/']);
+ const dates=require('../src/data/page-dates.json');assert.equal(Object.keys(dates).length,20);assert.equal(dates['credits/'],'2026-11-01');assert.equal(dates['rift-timer/location/'],'2026-11-22');assert.equal(dates['rift-timer/quests/'],'2026-11-22');assert.equal(dates['maintenance/'],'2026-12-19');assert.equal(Object.hasOwn(site,'lastModified'),false);
+ const changed={...dates,'world-boss-timer/':'2026-12-20'};assert.equal(changed[''],'2026-12-19');assert.equal(changed['credits/'],dates['credits/']);
 });

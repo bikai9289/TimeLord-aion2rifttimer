@@ -1,9 +1,39 @@
 {
   "name": "aion2-rift-timer",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "keep_vars": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "FUNNEL_DB",
+      "database_name": "aion2-rift-funnel",
+      "database_id": "036ecf64-90b0-4ae9-b643-6ba9b027979a"
+    }
+  ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/icons/*",
+      "!/*.css",
+      "!/*.js",
+      "!/*.json",
+      "!/*.xml",
+      "!/*.txt",
+      "!/*.svg",
+      "!/*.png",
+      "!/*.jpg",
+      "!/*.webp",
+      "!/*.ico"
+    ]
   }
 }
