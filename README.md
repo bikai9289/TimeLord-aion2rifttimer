@@ -1,5 +1,7 @@
 # Aion 2 Rift Timer
 
+线上正式站：[https://aion2-rift-timer.com/](https://aion2-rift-timer.com/)（Live Spacetime Rift, World Boss, Daily/Weekly Reset & Maintenance Schedule Companion）
+
 电影感 V3 界面、按服务本地时钟调度的静态工具站。Node.js 20+，构建与运行无需第三方依赖。
 
 ```sh

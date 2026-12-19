@@ -45,7 +45,7 @@
 | 14 | **AlternativeTo** | `https://alternativeto.net/` | 80 | 3,049,932 | Unknown | Alternative / SaaS | 待提交 |
 | 15 | **StackShare** | `https://stackshare.io/` | 80 | 237,115 | Unknown | Startup / Dev | 待提交 |
 | 16 | **BetaList** | `https://betalist.com/` | 74 | 205,200 | Unknown | Startup | 待提交 |
-| 17 | **SaaSHub** | `https://www.saashub.com/` | 74 | 439,999 | Nofollow | SaaS / Startup | ✅ 已免费提交（待审核） |
+| 17 | **SaaSHub** | `https://www.saashub.com/` | 74 | 439,999 | **Dofollow (`rel=""`)** | SaaS / Startup | ✅ 已过审上线（HTTP 200，`saashub.com/aion-2-rift-timer-alternatives`，2026-12-19 实测；引流 UV/核心完成待接统计） |
 | 18 | **Alternative.me** | `https://alternative.me/` | 73 | 1,133,800 | Nofollow | SaaS | 需登录提交 |
 | 19 | **SideProjectors** | `https://www.sideprojectors.com/` | 71 | 80,597 | Nofollow | Startup | 需登录提交 |
 | 20 | **Startup Ranking** | `https://www.startupranking.com/` | 68 | 95,071 | Nofollow | Startup | 需手动过 Cloudflare 验证 |

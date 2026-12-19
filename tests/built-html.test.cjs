@@ -3,8 +3,11 @@ execFileSync(process.execPath,['scripts/build.mjs'],{stdio:'pipe'});
 const html=route=>fs.readFileSync('dist/'+route+'index.html','utf8');
 const routes=['','reset-timer/','rift-timer/europe/','rift-timer/asia/','rift-timer/korea/','rift-timer/taiwan/','shugo-festival/','dimensional-invasion/','battlefield/','artifact-siege/','world-boss-timer/','abyss-outland/','argo-spirit-king/','rift-domination/'];
 test('all tools have static numeric schedules and native links without planned template leftovers',()=>{
- for(const route of routes){const text=html(route);assert.match(text,/data-static-schedule/);assert.match(text,/class="data-table published-hours"/);assert.doesNotMatch(text,/data-tool=|tool-dialog|LATER, WHEN THE DATA IS READY|Planned only/);for(const target of['shugo-festival/','dimensional-invasion/','battlefield/','artifact-siege/','world-boss-timer/','abyss-outland/','argo-spirit-king/','rift-domination/'])assert.ok(text.includes('href="/'+target+'"'),route+' missing '+target);assert.equal((text.match(/rel="icon"/g)||[]).length,1);}
- assert.match(html(''),/every three|three-hour cycle/);assert.match(html(''),/eight published openings/);
+ for(const route of routes){const text=html(route);assert.match(text,/data-static-schedule/);assert.match(text,/class="data-table published-hours"/);assert.doesNotMatch(text,/data-tool=|tool-dialog|LATER, WHEN THE DATA IS READY|Planned only|Example times|Demonstration alerts|Original site artwork/);for(const target of['shugo-festival/','dimensional-invasion/','battlefield/','artifact-siege/','world-boss-timer/','abyss-outland/','argo-spirit-king/','rift-domination/','maintenance/'])assert.ok(text.includes('href="/'+target+'"'),route+' missing '+target);assert.equal((text.match(/rel="icon"/g)||[]).length,1);}
+ assert.match(html(''),/every three|three-hour cycle/);assert.match(html(''),/eight published openings/);assert.match(html(''),/assets\/thumb-main\.webp/);
+ assert.match(html('world-boss-timer/'),/Watcher Kaira, Guardian Lord Nahma/);
+ assert.doesNotMatch(html('rift-timer/europe/'),/Timer<br>/);assert.doesNotMatch(html('reset-timer/'),/Aion 2<br>/);
+ assert.match(html('reset-timer/'),/<section class="container static-reset-schedule"><h2 class="sr-only">/);
 });
 test('service-exclusive routes default to supported services with no EU identity',()=>{
  for(const[route,service]of[['abyss-outland/','korea'],['argo-spirit-king/','korea'],['rift-domination/','taiwan']]){const text=html(route);assert.match(text,new RegExp('data-page-region="'+service+'"'));assert.match(text,new RegExp('data-schedule-services="'+service+'"'));assert.doesNotMatch(text,/<span>EU<\/span>|data-screen-label="EUROPE/);assert.match(text,/<option value="(?:korea|taiwan)" selected>/);}

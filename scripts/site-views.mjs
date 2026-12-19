@@ -3,7 +3,8 @@ export const eventDestinations=[
  ['shugo-festival/','Shugo Festival'],['dimensional-invasion/','Dimensional Invasion'],
  ['battlefield/','Battlefield / Arena of Tactics'],['artifact-siege/','Artifact Siege'],
  ['world-boss-timer/','World Boss Timer'],['abyss-outland/','Abyss Outland'],
- ['argo-spirit-king/','Argo, the Spirit King'],['rift-domination/','Spacetime Rift Domination']
+ ['argo-spirit-king/','Argo, the Spirit King'],['rift-domination/','Spacetime Rift Domination'],
+ ['maintenance/','Maintenance & Server Status']
 ];
 export const regionDestinations=[['rift-timer/europe/','Europe / EU'],['rift-timer/asia/','Global Asia'],['rift-timer/korea/','Korea / KR'],['rift-timer/taiwan/','Taiwan / TW']];
 export const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -30,7 +31,8 @@ export function staticBoard(data,regionId){
  const region=data.regions[regionId];
  return Object.entries(data.events).map(([id,event])=>{
   const rule=region.events[id],query=['kaira','nahma','siege-bosses'].includes(id)?'?event='+id:'',hours=rule?clockHours(rule).join(' · '):'—';
-  return `<a class="event-clock static-event-clock" data-event-id="${id}" href="/${event.route}${query}" data-unavailable="${!rule}"><h3>${escapeHTML(event.name)}</h3><span class="evidence-badge">${evidenceName(rule?.confidence)}</span><strong>${hours}</strong><p>${rule?escapeHTML(rule.zone):'No published schedule for this service'}</p></a>`;
+  const badgeText=rule?.confidence==='disputed'?'Compare clocks':evidenceName(rule?.confidence);
+  return `<a class="event-clock static-event-clock" data-event-id="${id}" href="/${event.route}${query}" data-unavailable="${!rule}"><h3>${escapeHTML(event.name)}</h3><span class="evidence-badge"${rule?.confidence==='disputed'?' title="Sources disagree on Global clock — compare interpretations above"':''}>${badgeText}</span><strong>${hours}</strong><p>${rule?escapeHTML(rule.zone):'No published schedule for this service'}</p></a>`;
  }).join('');
 }
 export const primerCards=[

@@ -11,9 +11,9 @@
  const label=document.getElementById('maintenance-phase'),count=document.getElementById('maintenance-countdown');
  function update(){
   const now=Date.now(),phase=maintenancePhase(panel.dataset,now);
-  label.textContent={scheduled:'Scheduled maintenance',window:'Within the announced window',unconfirmed:'Check the latest official notice',completed:'Official completion reported',cancelled:'Official cancellation reported'}[phase];
+  label.textContent={scheduled:'Scheduled maintenance',window:'Within the announced window',unconfirmed:'Check the latest official notice',completed:'Latest maintenance completed',cancelled:'Official cancellation reported'}[phase];
   const target=Date.parse(phase==='scheduled'?panel.dataset.start:panel.dataset.end);
-  count.textContent=['completed','cancelled'].includes(phase)?'Status comes from the linked official notice, not a live server probe.':phase==='unconfirmed'?'Expected end passed. Recovery is not confirmed.':(phase==='scheduled'?'Starts in ':'Expected end in ')+Math.floor((target-now)/3600000)+'h '+Math.floor((target-now)%3600000/60000)+'m';
+  count.textContent=phase==='completed'?'Latest verified maintenance window has completed. No active maintenance window is listed; confirm live status via official notices below.':phase==='cancelled'?'Maintenance cancelled per linked official notice.':phase==='unconfirmed'?'Expected end passed. Recovery is not confirmed.':(phase==='scheduled'?'Starts in ':'Expected end in ')+Math.floor((target-now)/3600000)+'h '+Math.floor((target-now)%3600000/60000)+'m';
  }
  const local=document.getElementById('maintenance-local');
  const format=new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short'});
